@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: Article Summary API
+  version: 1.0.0
+  description: Summarise a public article URL or supplied article text.
+servers:
+  - url: https://YOUR-DEPLOYED-DOMAIN.vercel.app
+paths:
+  /api/summarize:
+    post:
+      operationId: summarizeArticle
+      summary: Summarise an article
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url: {type: string, format: uri}
+                text: {type: string}
+                title: {type: string}
+                mode: {type: string, enum: [short, medium, detailed]}
+              anyOf:
+                - required: [url]
+                - required: [text]
+      responses:
+        '200': {description: Article summary and takeaways}
+        '400': {description: Invalid input or extraction error}
+        '503': {description: AI provider not configured}
