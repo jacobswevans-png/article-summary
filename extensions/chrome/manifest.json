@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Article Summary","version":"1.0.0","description":"Summarise the article in your current tab.","permissions":["activeTab","scripting"],"host_permissions":["https://*/*","http://*/*"],"action":{"default_popup":"popup.html"}}
