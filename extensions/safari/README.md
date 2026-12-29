@@ -1,0 +1,3 @@
+# Safari Web Extension source
+
+This directory contains Chrome-compatible extension source for Safari conversion. On macOS, use Apple's Safari Web Extension Converter (`xcrun safari-web-extension-converter extensions/chrome`) or create a Safari Web Extension App in Xcode and import these files. Update the API URL in `popup.js` before building. Safari requires Xcode, signing, and user approval; iOS Safari additionally requires an iOS app wrapper and App Store/TestFlight distribution. This source cannot be installed directly on iPhone.
